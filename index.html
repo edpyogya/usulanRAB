@@ -43,6 +43,55 @@
     <!-- Notifikasi Toast (Pengganti Alert) -->
     <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
+    <!-- =================================================================== -->
+    <!-- HALAMAN LOGIN UTAMA SEBELUM MASUK KE WEB                            -->
+    <!-- =================================================================== -->
+    <div id="main-login-screen" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 p-4">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-8 sm:p-10 space-y-6">
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 bg-brand-600 text-white rounded-2xl flex items-center justify-center mx-auto shadow-lg shadow-brand-600/30 mb-4">
+                    <i data-lucide="file-spreadsheet" class="w-8 h-8"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-slate-900 tracking-tight">REKAP RAB</h1>
+                <p class="text-sm text-slate-500">Sistem Manajemen Usulan & Anggaran Toko</p>
+            </div>
+
+            <form onsubmit="handleMainLogin(event)" class="space-y-5">
+                <div>
+                    <label for="main-login-password" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Password Akses Web</label>
+                    <div class="relative">
+                        <i data-lucide="key-round" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="password" 
+                            id="main-login-password" 
+                            required 
+                            autofocus
+                            placeholder="Masukkan password..." 
+                            class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-300 text-sm font-semibold tracking-widest focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"
+                        >
+                        <button type="button" onclick="toggleMainPasswordVisibility()" title="Tampilkan/Sembunyikan Password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                            <i data-lucide="eye" id="toggle-pass-icon" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 rounded-xl text-sm shadow-md shadow-brand-600/20 flex items-center justify-center gap-2 transition">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <span>Masuk ke Aplikasi</span>
+                </button>
+            </form>
+
+            <div class="pt-4 border-t border-slate-100 text-center">
+                <p class="text-xs text-slate-400">&copy; 2026 Sistem Rekap RAB &bull; Akses Terotorisasi</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PEMBUNGKUS UTAMA APLIKASI (TERSEMBUNYI SEBELUM LOGIN)               -->
+    <!-- =================================================================== -->
+    <div id="app-wrapper" class="hidden min-h-screen flex flex-col">
+
     <!-- Header / Navigasi Utama -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -56,22 +105,27 @@
                         <h1 class="font-bold text-lg text-slate-900 leading-tight">REKAP RAB</h1>
                         <p class="text-xs text-slate-500 flex items-center gap-1">
                             <span id="db-status-dot" class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
-                            <span id="db-status-text">Mode Lokal (Demo)</span>
+                            <span id="db-status-text">Menghubungkan Database...</span>
                         </p>
                     </div>
                 </div>
 
-                <!-- Navigasi Tab Role -->
-                <nav class="flex items-center gap-1 sm:gap-2 bg-slate-100 p-1 rounded-xl">
-                    <button onclick="switchRole('user')" id="nav-user" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all bg-white text-brand-700 shadow-sm">
-                        <i data-lucide="clipboard-edit" class="w-4 h-4"></i>
-                        <span>Halaman User</span>
+                <!-- Navigasi Tab Role & Keluar -->
+                <div class="flex items-center gap-2">
+                    <nav class="flex items-center gap-1 sm:gap-2 bg-slate-100 p-1 rounded-xl">
+                        <button onclick="switchRole('user')" id="nav-user" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all bg-white text-brand-700 shadow-sm">
+                            <i data-lucide="clipboard-edit" class="w-4 h-4"></i>
+                            <span>Halaman User</span>
+                        </button>
+                        <button onclick="switchRole('admin')" id="nav-admin" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            <span>Halaman Admin</span>
+                        </button>
+                    </nav>
+                    <button onclick="handleMainLogout()" title="Keluar dari Web" class="p-2.5 rounded-xl border border-slate-200 text-slate-500 hover:text-red-600 hover:bg-red-50 transition">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
                     </button>
-                    <button onclick="switchRole('admin')" id="nav-admin" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900">
-                        <i data-lucide="shield-check" class="w-4 h-4"></i>
-                        <span>Halaman Admin</span>
-                    </button>
-                </nav>
+                </div>
             </div>
         </div>
     </header>
@@ -91,7 +145,7 @@
                         <i data-lucide="file-plus-2" class="w-5 h-5 text-brand-100"></i>
                         Input & Rekap Usulan RAB Toko
                     </h2>
-                    <p class="text-brand-100 text-sm mt-1">Pilih Kode Toko yang tersedia, tambahkan item barang, dan simpan ke database. <strong class="text-white underline">Kode toko yang sudah diinput tidak dapat digunakan kembali.</strong></p>
+                    <p class="text-brand-100 text-sm mt-1">Ketik Kode Toko atau Nama Toko yang tersedia, tambahkan item barang, dan simpan ke database. <strong class="text-white underline">Kode toko yang sudah diinput tidak dapat digunakan kembali.</strong></p>
                 </div>
                 <button onclick="syncDataFromCloud()" class="bg-white/15 hover:bg-white/25 text-white border border-white/20 px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 transition shrink-0">
                     <i data-lucide="refresh-cw" class="w-4 h-4" id="sync-icon-user"></i>
@@ -100,8 +154,8 @@
             </div>
 
             <!-- Form Input RAB -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="border-b border-slate-100 bg-slate-50/50 px-6 py-4 flex justify-between items-center">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-visible">
+                <div class="border-b border-slate-100 bg-slate-50/50 px-6 py-4 flex justify-between items-center rounded-t-2xl">
                     <h3 class="font-semibold text-slate-800 flex items-center gap-2">
                         <i data-lucide="edit-3" class="w-4 h-4 text-brand-600"></i>
                         Formulir Pengajuan RAB Baru
@@ -119,13 +173,32 @@
                             <input type="text" id="rab-norab" placeholder="Kosongkan = Otomatis" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase font-mono focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition">
                         </div>
 
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Kode Toko <span class="text-red-500">*</span></label>
-                            <select id="rab-kodetoko" onchange="handleStoreSelect(this.value)" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition">
-                                <option value="">-- Pilih Kode Toko --</option>
-                            </select>
+                        <div class="relative" id="store-search-wrapper">
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Kode / Nama Toko <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <input 
+                                    type="text" 
+                                    id="rab-kodetoko-search" 
+                                    autocomplete="off"
+                                    oninput="handleStoreTyping(this.value)" 
+                                    onfocus="handleStoreFocus()"
+                                    placeholder="Ketik kode / nama toko..." 
+                                    required 
+                                    class="w-full rounded-xl border border-slate-300 pr-9 pl-3.5 py-2.5 text-sm uppercase font-medium focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"
+                                >
+                                <input type="hidden" id="rab-kodetoko">
+                                <button type="button" id="btn-clear-store" onclick="clearStoreSelection()" title="Hapus pilihan toko" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Dropdown Hasil Pencarian Pengetikan Toko -->
+                            <div id="store-autocomplete-list" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl max-h-60 overflow-y-auto z-40 divide-y divide-slate-100">
+                                <!-- Daftar saran toko akan muncul saat mengetik -->
+                            </div>
+
                             <p id="store-warning" class="text-xs text-red-600 mt-1 hidden flex items-center gap-1">
-                                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Kode toko ini sudah pernah diinput!
+                                <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i> <span id="store-warning-text">Kode toko ini sudah pernah diinput!</span>
                             </p>
                         </div>
 
@@ -220,7 +293,6 @@
                     </div>
                 </div>
 
-                <!-- Daftar Ringkasan Kode Toko (Klik untuk Detail) -->
                 <!-- Tabel Ringkasan Pencarian RAB (Kode Toko, Tanggal Pengajuan, No RAB, Keterangan) -->
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
@@ -253,6 +325,9 @@
                             </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="shareDetailRabToWhatsApp()" class="text-xs font-semibold bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm transition">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Kirim WhatsApp
+                            </button>
                             <button onclick="exportDetailRabToPDF()" class="text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm transition">
                                 <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Export PDF
                             </button>
@@ -294,7 +369,7 @@
         <!-- =================================================================== -->
         <section id="view-admin" class="hidden space-y-6">
 
-            <!-- Panel Login Admin Sederhana (Opsional / Kunci Pengaman) -->
+            <!-- Panel Login Admin Sederhana -->
             <div id="admin-lock-screen" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-8 text-center my-10">
                 <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <i data-lucide="lock" class="w-7 h-7"></i>
@@ -302,7 +377,7 @@
                 <h2 class="text-xl font-bold text-slate-800">Akses Halaman Admin</h2>
                 <p class="text-sm text-slate-500 mt-1 mb-6">Masukkan PIN Admin untuk mengelola Master Barang, Master Toko, dan Koneksi Spreadsheet.</p>
                 <form onsubmit="unlockAdmin(event)" class="space-y-4">
-                    <input type="password" id="admin-pin-input" placeholder="Masukkan PIN (Default: 1234)" required class="w-full text-center tracking-widest text-lg font-bold rounded-xl border border-slate-300 px-4 py-3 focus:ring-2 focus:ring-brand-500 outline-none">
+                    <input type="password" id="admin-pin-input" placeholder="Masukkan PIN Admin" required class="w-full text-center tracking-widest text-lg font-bold rounded-xl border border-slate-300 px-4 py-3 focus:ring-2 focus:ring-brand-500 outline-none">
                     <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 rounded-xl transition shadow-sm">
                         Buka Panel Admin
                     </button>
@@ -446,7 +521,7 @@
                             Konfigurasi Database Google Spreadsheet
                         </h3>
                         <p class="text-sm text-slate-600 mb-6">
-                            Aplikasi ini mendukung penyimpanan langsung ke <strong>Google Spreadsheet</strong> menggunakan Google Apps Script Web App. Jika URL kosong, aplikasi berjalan menggunakan penyimpanan lokal browser (LocalStorage).
+                            Aplikasi ini sudah dikonfigurasi untuk <strong>otomatis terhubung</strong> ke Google Spreadsheet Anda saat dibuka dari HP/komputer mana saja. Anda juga dapat mengganti URL Web App melalui kolom di bawah ini bila diperlukan.
                         </p>
 
                         <div class="space-y-4 max-w-3xl">
@@ -461,18 +536,18 @@
                             </div>
 
                             <div class="flex flex-wrap gap-3 pt-2">
-                        <button onclick="syncDataFromCloud()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
-                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                            Tarik Data dari Spreadsheet
-                        </button>
-                        <button onclick="resetDemoData()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
-                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                            Muat Ulang Data Contoh (Demo)
-                        </button>
-                    </div>
-                </div>
+                                <button onclick="syncDataFromCloud()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                    Tarik Data dari Spreadsheet
+                                </button>
+                                <button onclick="resetDemoData()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                    Muat Ulang Data Contoh (Demo)
+                                </button>
+                            </div>
+                        </div>
 
-                <!-- Panduan & Kode Google Apps Script -->
+                        <!-- Panduan & Kode Google Apps Script -->
                         <div class="mt-8 pt-6 border-t border-slate-200">
                             <div class="flex justify-between items-center mb-3">
                                 <h4 class="font-bold text-slate-800 text-sm">Panduan Setup Google Spreadsheet (3 Langkah Mudah):</h4>
@@ -496,12 +571,14 @@ function doGet(e) {
   var barangData = getSheetData(ss.getSheetByName('Master_Barang'));
   var tokoData = getSheetData(ss.getSheetByName('Master_Toko'));
   var rabData = getSheetData(ss.getSheetByName('Rekap_RAB'));
+  var logData = getSheetData(ss.getSheetByName('Log_Reset_RAB'));
   
   return ContentService.createTextOutput(JSON.stringify({
     status: 'success',
     barang: barangData,
     toko: tokoData,
-    rab: rabData
+    rab: rabData,
+    logs: logData
   })).setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -530,7 +607,6 @@ function doPost(e) {
   }
   else if (payload.action === 'add_rab') {
     var sheet = ss.getSheetByName('Rekap_RAB');
-    var seq = payload.seq || 1;
     payload.items.forEach(function(item) {
       sheet.appendRow([
         item.no_rab, item.kodetoko, item.namatoko, item.ket_toko, 
@@ -622,21 +698,30 @@ function deleteRowByCol(sheet, colIndex, val) {
     <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
             <p>&copy; 2026 Sistem Rekap RAB & Manajemen Anggaran Toko.</p>
-            <p>PIN Default Admin: <span class="font-mono font-semibold text-slate-700">1234</span></p>
+            <p>Akses terbatas untuk Administrator</p>
         </div>
     </footer>
+
+    </div>
+    <!-- END PEMBUNGKUS UTAMA APLIKASI -->
 
     <!-- =================================================================== -->
     <!-- LOGIKA JAVASCRIPT APLIKASI                                          -->
     <!-- =================================================================== -->
     <script>
+        // ===================================================================
+        // KONFIGURASI KEAMANAN & URL DATABASE OTOMATIS
+        // ===================================================================
+        const WEB_ACCESS_PASSWORD = '654321';
+        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwjp37cwOBJQBikz3ggR9Kx9mu-1eqtWGTKB5e6l5peGd6CIKT-TYqUXkYE4bDMj1A1/exec';
+
         // State Global Aplikasi
         let state = {
             masterBarang: [],
             masterToko: [],
             rekapRab: [],
             resetLogs: [],
-            gasUrl: localStorage.getItem('rab_gas_url') || '',
+            gasUrl: localStorage.getItem('rab_gas_url') || DEFAULT_GAS_URL,
             isAdminUnlocked: false,
             selectedDetailNoRab: null
         };
@@ -682,9 +767,53 @@ function deleteRowByCol(sheet, colIndex, val) {
             }
         ];
 
-        // Inisialisasi Aplikasi saat Halaman Dimuat
-        window.onload = function() {
+        // ===================================================================
+        // LOGIKA HALAMAN LOGIN UTAMA WEB
+        // ===================================================================
+        function handleMainLogin(e) {
+            e.preventDefault();
+            const passInput = document.getElementById('main-login-password');
+            const enteredPass = passInput.value.trim();
+
+            if (enteredPass === WEB_ACCESS_PASSWORD) {
+                sessionStorage.setItem('rab_web_authenticated', 'true');
+                passInput.value = '';
+                enterWebApplication();
+                showToast('Login berhasil! Selamat datang di REKAP RAB.', 'success');
+            } else {
+                showToast('Password salah! Silakan coba lagi.', 'error');
+                passInput.value = '';
+                passInput.focus();
+            }
+        }
+
+        function handleMainLogout() {
+            sessionStorage.removeItem('rab_web_authenticated');
+            state.isAdminUnlocked = false;
+            document.getElementById('app-wrapper').classList.add('hidden');
+            document.getElementById('main-login-screen').classList.remove('hidden');
+            document.getElementById('main-login-password').value = '';
             lucide.createIcons();
+            showToast('Anda telah keluar dari aplikasi.', 'info');
+        }
+
+        function toggleMainPasswordVisibility() {
+            const input = document.getElementById('main-login-password');
+            const icon = document.getElementById('toggle-pass-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        }
+
+        function enterWebApplication() {
+            document.getElementById('main-login-screen').classList.add('hidden');
+            document.getElementById('app-wrapper').classList.remove('hidden');
+
             document.getElementById('rab-tgl').valueAsDate = new Date();
             document.getElementById('gas-url-input').value = state.gasUrl;
 
@@ -695,6 +824,29 @@ function deleteRowByCol(sheet, colIndex, val) {
                 syncDataFromCloud();
             } else {
                 refreshAllViews();
+            }
+            lucide.createIcons();
+        }
+
+        // Inisialisasi Aplikasi saat Halaman Dimuat
+        window.onload = function() {
+            lucide.createIcons();
+
+            // Tutup dropdown autocomplete toko saat klik di luar area
+            document.addEventListener('click', function(e) {
+                const wrapper = document.getElementById('store-search-wrapper');
+                const dropdown = document.getElementById('store-autocomplete-list');
+                if (wrapper && dropdown && !wrapper.contains(e.target)) {
+                    dropdown.classList.add('hidden');
+                }
+            });
+
+            // Cek status login sesi saat ini
+            if (sessionStorage.getItem('rab_web_authenticated') === 'true') {
+                enterWebApplication();
+            } else {
+                document.getElementById('main-login-screen').classList.remove('hidden');
+                document.getElementById('app-wrapper').classList.add('hidden');
             }
         };
 
@@ -745,7 +897,7 @@ function deleteRowByCol(sheet, colIndex, val) {
 
         // Refresh Seluruh Tampilan UI
         function refreshAllViews() {
-            populateStoreDropdown();
+            validateCurrentStoreInput();
             resetRabItemsContainer();
             renderRabTable();
             renderMasterBarangTable();
@@ -800,7 +952,7 @@ function deleteRowByCol(sheet, colIndex, val) {
                 showToast('Selamat datang di Panel Admin!', 'success');
                 lucide.createIcons();
             } else {
-                showToast('PIN Admin salah! Coba lagi (Default: 1234).', 'error');
+                showToast('PIN Admin salah! Silakan periksa kembali.', 'error');
             }
         }
 
@@ -828,7 +980,7 @@ function deleteRowByCol(sheet, colIndex, val) {
         }
 
         // ===================================================================
-        // LOGIKA HALAMAN USER (INPUT RAB, VALIDASI TOKO, PENCARIAN & DETAIL)
+        // LOGIKA HALAMAN USER (INPUT PENGETIKAN TOKO, VALIDASI, PENCARIAN & DETAIL)
         // ===================================================================
         function getStoreSubmissionCount(kodetoko) {
             const code = String(kodetoko).trim().toUpperCase();
@@ -865,52 +1017,159 @@ function deleteRowByCol(sheet, colIndex, val) {
             return used;
         }
 
-        function populateStoreDropdown() {
-            const select = document.getElementById('rab-kodetoko');
-            if (!select) return;
-            const currentVal = select.value;
-            const usedCodes = getUsedStoreCodes();
-
-            select.innerHTML = '<option value="">-- Pilih Kode Toko --</option>';
-
-            state.masterToko.forEach(toko => {
-                const code = String(toko.kodetoko).trim().toUpperCase();
-                const isUsed = usedCodes.has(code);
-                const option = document.createElement('option');
-                option.value = code;
-                option.textContent = isUsed 
-                    ? `${code} - ${toko.namatoko} (Sudah Input)` 
-                    : `${code} - ${toko.namatoko}`;
-                option.disabled = isUsed;
-                select.appendChild(option);
-            });
-
-            if (currentVal && !usedCodes.has(currentVal)) {
-                select.value = currentVal;
-            } else {
-                select.value = '';
-                document.getElementById('rab-namatoko').value = '';
+        // Pengetikan Kode Toko atau Nama Toko pada Formulir RAB Baru
+        function handleStoreFocus() {
+            const searchInput = document.getElementById('rab-kodetoko-search');
+            if (!searchInput) return;
+            if (searchInput.value.trim().length > 0) {
+                renderStoreAutocomplete(searchInput.value);
             }
         }
 
-        function handleStoreSelect(kodetoko) {
+        function handleStoreTyping(rawValue) {
+            const hiddenCodeInput = document.getElementById('rab-kodetoko');
             const namaInput = document.getElementById('rab-namatoko');
+            const clearBtn = document.getElementById('btn-clear-store');
+            const dropdown = document.getElementById('store-autocomplete-list');
             const warning = document.getElementById('store-warning');
+            const warningText = document.getElementById('store-warning-text');
             const submitBtn = document.getElementById('btn-submit-rab');
-            const usedCodes = getUsedStoreCodes();
 
-            if (!kodetoko) {
+            const query = String(rawValue || '').trim();
+            if (query.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            if (!query) {
+                hiddenCodeInput.value = '';
                 namaInput.value = '';
+                dropdown.classList.add('hidden');
                 warning.classList.add('hidden');
                 submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
                 return;
             }
 
-            const toko = state.masterToko.find(t => String(t.kodetoko).trim().toUpperCase() === kodetoko);
-            namaInput.value = toko ? toko.namatoko : '';
+            // Cek apakah pengetikan persis cocok dengan salah satu Kode Toko atau Nama Toko di Master Toko
+            const upperQuery = query.toUpperCase();
+            const exactMatch = state.masterToko.find(t =>
+                String(t.kodetoko).trim().toUpperCase() === upperQuery ||
+                String(t.namatoko).trim().toUpperCase() === upperQuery
+            );
+
+            if (exactMatch) {
+                const code = String(exactMatch.kodetoko).trim().toUpperCase();
+                hiddenCodeInput.value = code;
+                namaInput.value = exactMatch.namatoko;
+                checkStoreAvailability(code);
+            } else {
+                hiddenCodeInput.value = '';
+                namaInput.value = '';
+                warning.classList.remove('hidden');
+                warningText.textContent = 'Pilih toko yang sesuai dari daftar hasil ketikan.';
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            renderStoreAutocomplete(query);
+        }
+
+        function renderStoreAutocomplete(query) {
+            const dropdown = document.getElementById('store-autocomplete-list');
+            if (!dropdown) return;
+
+            const keyword = String(query || '').toLowerCase().trim();
+            if (!keyword) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            const usedCodes = getUsedStoreCodes();
+            const matches = state.masterToko.filter(t =>
+                String(t.kodetoko).toLowerCase().includes(keyword) ||
+                String(t.namatoko).toLowerCase().includes(keyword)
+            );
+
+            if (matches.length === 0) {
+                dropdown.innerHTML = `
+                    <div class="px-4 py-3 text-xs text-slate-500 flex items-center gap-2">
+                        <i data-lucide="search-x" class="w-4 h-4 text-slate-400"></i>
+                        <span>Toko "<strong>${query.toUpperCase()}</strong>" tidak ditemukan di Master Toko.</span>
+                    </div>
+                `;
+                dropdown.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            dropdown.innerHTML = matches.map(toko => {
+                const code = String(toko.kodetoko).trim().toUpperCase();
+                const isUsed = usedCodes.has(code);
+                if (isUsed) {
+                    return `
+                        <div class="px-3.5 py-2.5 bg-slate-50/80 text-slate-400 flex items-center justify-between gap-2 cursor-not-allowed">
+                            <div>
+                                <div class="text-xs font-bold">${code}</div>
+                                <div class="text-xs">${toko.namatoko}</div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 shrink-0">Sudah Input</span>
+                        </div>
+                    `;
+                }
+                return `
+                    <button type="button" onclick="selectTypedStore('${code}')" class="w-full text-left px-3.5 py-2.5 hover:bg-brand-50 transition flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-bold text-brand-700">${code}</div>
+                            <div class="text-xs text-slate-700 font-medium">${toko.namatoko}</div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">Tersedia</span>
+                    </button>
+                `;
+            }).join('');
+
+            dropdown.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function selectTypedStore(kodetoko) {
+            const code = String(kodetoko).trim().toUpperCase();
+            const toko = state.masterToko.find(t => String(t.kodetoko).trim().toUpperCase() === code);
+            if (!toko) return;
+
+            document.getElementById('rab-kodetoko-search').value = code;
+            document.getElementById('rab-kodetoko').value = code;
+            document.getElementById('rab-namatoko').value = toko.namatoko;
+            document.getElementById('btn-clear-store').classList.remove('hidden');
+            document.getElementById('store-autocomplete-list').classList.add('hidden');
+
+            checkStoreAvailability(code);
+        }
+
+        function clearStoreSelection() {
+            document.getElementById('rab-kodetoko-search').value = '';
+            document.getElementById('rab-kodetoko').value = '';
+            document.getElementById('rab-namatoko').value = '';
+            document.getElementById('btn-clear-store').classList.add('hidden');
+            document.getElementById('store-autocomplete-list').classList.add('hidden');
+            document.getElementById('store-warning').classList.add('hidden');
+
+            const submitBtn = document.getElementById('btn-submit-rab');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            document.getElementById('rab-kodetoko-search').focus();
+        }
+
+        function checkStoreAvailability(kodetoko) {
+            const warning = document.getElementById('store-warning');
+            const warningText = document.getElementById('store-warning-text');
+            const submitBtn = document.getElementById('btn-submit-rab');
+            const usedCodes = getUsedStoreCodes();
 
             if (usedCodes.has(kodetoko)) {
                 warning.classList.remove('hidden');
+                warningText.textContent = 'Kode toko ini sudah pernah diinput!';
                 submitBtn.disabled = true;
                 submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
             } else {
@@ -918,6 +1177,21 @@ function deleteRowByCol(sheet, colIndex, val) {
                 submitBtn.disabled = false;
                 submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
             }
+        }
+
+        function validateCurrentStoreInput() {
+            const hiddenCodeInput = document.getElementById('rab-kodetoko');
+            if (!hiddenCodeInput) return;
+            const currentCode = hiddenCodeInput.value.trim().toUpperCase();
+            if (!currentCode) return;
+
+            const toko = state.masterToko.find(t => String(t.kodetoko).trim().toUpperCase() === currentCode);
+            if (!toko) {
+                clearStoreSelection();
+                return;
+            }
+            document.getElementById('rab-namatoko').value = toko.namatoko;
+            checkStoreAvailability(currentCode);
         }
 
         function resetRabItemsContainer() {
@@ -978,8 +1252,15 @@ function deleteRowByCol(sheet, colIndex, val) {
         function resetRabForm() {
             document.getElementById('form-rab').reset();
             document.getElementById('rab-tgl').valueAsDate = new Date();
+            document.getElementById('rab-kodetoko').value = '';
+            document.getElementById('rab-kodetoko-search').value = '';
             document.getElementById('rab-namatoko').value = '';
+            document.getElementById('btn-clear-store').classList.add('hidden');
+            document.getElementById('store-autocomplete-list').classList.add('hidden');
             document.getElementById('store-warning').classList.add('hidden');
+            const submitBtn = document.getElementById('btn-submit-rab');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
             resetRabItemsContainer();
         }
 
@@ -987,13 +1268,29 @@ function deleteRowByCol(sheet, colIndex, val) {
             e.preventDefault();
 
             const manualNoRab = document.getElementById('rab-norab').value.trim().toUpperCase();
-            const kodetoko = document.getElementById('rab-kodetoko').value.trim().toUpperCase();
+            let kodetoko = document.getElementById('rab-kodetoko').value.trim().toUpperCase();
+            const typedStore = document.getElementById('rab-kodetoko-search').value.trim().toUpperCase();
+
+            // Jika user mengetik kode/nama toko persis tanpa mengklik dropdown, cocokkan otomatis
+            if (!kodetoko && typedStore) {
+                const matched = state.masterToko.find(t =>
+                    String(t.kodetoko).trim().toUpperCase() === typedStore ||
+                    String(t.namatoko).trim().toUpperCase() === typedStore
+                );
+                if (matched) {
+                    kodetoko = String(matched.kodetoko).trim().toUpperCase();
+                    document.getElementById('rab-kodetoko').value = kodetoko;
+                    document.getElementById('rab-namatoko').value = matched.namatoko;
+                }
+            }
+
             const namatoko = document.getElementById('rab-namatoko').value.trim();
             const tgl_usulan = document.getElementById('rab-tgl').value;
             const ket_toko = document.getElementById('rab-ket-toko').value.trim() || '-';
 
-            if (!kodetoko) {
-                showToast('Silakan pilih Kode Toko terlebih dahulu.', 'error');
+            if (!kodetoko || !namatoko) {
+                showToast('Ketik dan pilih Kode Toko atau Nama Toko yang valid dari Master Toko.', 'error');
+                document.getElementById('rab-kodetoko-search').focus();
                 return;
             }
 
@@ -1059,7 +1356,9 @@ function deleteRowByCol(sheet, colIndex, val) {
             submitBtn.innerHTML = originalBtnHtml;
             resetRabForm();
             refreshAllViews();
+            selectRabStore(no_rab);
             showToast(`Usulan RAB (${no_rab}) berhasil disimpan!`, 'success');
+            openWhatsAppWithRabItems(newItems);
         }
 
         // Render Tabel Pencarian RAB (Hanya Kode Toko, Tanggal Pengajuan, No RAB, Keterangan)
@@ -1070,7 +1369,6 @@ function deleteRowByCol(sheet, colIndex, val) {
 
             const keyword = document.getElementById('search-rab').value.toLowerCase().trim();
 
-            // Kelompokkan data RAB berdasarkan No RAB / Kode Toko
             const groupedMap = new Map();
             state.rekapRab.forEach(item => {
                 const code = String(item.kodetoko).trim().toUpperCase();
@@ -1290,10 +1588,67 @@ function deleteRowByCol(sheet, colIndex, val) {
             downloadExcelFile(data, 'Semua_Rekap_RAB', `Semua_Rekap_RAB_${dateStr}.xlsx`, 'File Excel Semua RAB berhasil diunduh!');
         }
 
-        function exportAllRabToCSV() {
-            const data = getAllRabForExport();
-            const dateStr = new Date().toISOString().slice(0, 10);
-            downloadCsvFile(data, `Semua_Rekap_RAB_${dateStr}.csv`, 'File CSV Semua RAB berhasil diunduh!');
+        function openWhatsAppWithRabItems(data) {
+            if (!data || data.length === 0) {
+                showToast('Tidak ada data RAB untuk dikirim ke WhatsApp.', 'warning');
+                return;
+            }
+            const first = data[0];
+            const noRab = first.no_rab || `RAB-${String(first.tgl_usulan || '').replace(/-/g, '')}-${first.kodetoko}`;
+
+            let totalQty = 0;
+            const itemLines = data.map((item, idx) => {
+                const foundMaster = state.masterBarang.find(b => b.deskripsi === item.deskripsi);
+                const plu = item.plu || (foundMaster ? foundMaster.plu : '-');
+                const qtyNum = Number(item.qty) || 0;
+                totalQty += qtyNum;
+
+                const lines = [
+                    `*${idx + 1}. ${item.deskripsi}*`,
+                    `    • PLU : \`${plu}\``,
+                    `    • Qty : *${qtyNum} unit*`
+                ];
+
+                if (item.ket_item && item.ket_item !== '-') {
+                    lines.push(`    • Ket : _${item.ket_item}_`);
+                }
+                return lines.join('\n');
+            }).join('\n\n');
+
+            const message = [
+                `📋 *DETAIL USULAN RAB PERALATAN KOMPUTER TOKO*`,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `• *No. RAB*      : ${noRab}`,
+                `• *Kode Toko* : ${first.kodetoko}`,
+                `• *Nama Toko* : ${first.namatoko}`,
+                `• *Tanggal*      : ${formatDateIndo(first.tgl_usulan)}`,
+                `• *Keterangan* : ${first.ket_toko || '-'}`,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `📦 *RINCIAN BARANG USULAN* (${data.length} Item | Total ${totalQty} Qty)`,
+                ``,
+                itemLines,
+                ``,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `_Dikirim otomatis melalui Sistem REKAP RAB_`
+            ].join('\n');
+
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function shareDetailRabToWhatsApp() {
+            const data = getSelectedDetailRabForExport();
+            if (data.length === 0) {
+                showToast('Pilih salah satu Kode Toko terlebih dahulu.', 'warning');
+                return;
+            }
+            openWhatsAppWithRabItems(data);
+        }
+
+        function buildDetailExportFilename(firstItem, ext) {
+            const cleanDate = String(firstItem.tgl_usulan || '').split('T')[0].replace(/-/g, '') || new Date().toISOString().slice(0, 10).replace(/-/g, '');
+            const cleanKodeToko = String(firstItem.kodetoko || '').trim().replace(/[^a-zA-Z0-9-_]/g, '_');
+            return `detail_usulanrab_peralatankom_${cleanDate}_${cleanKodeToko}.${ext}`;
         }
 
         function exportDetailRabToExcel() {
@@ -1303,8 +1658,8 @@ function deleteRowByCol(sheet, colIndex, val) {
                 return;
             }
             const first = data[0];
-            const safeNoRab = String(first.no_rab || first.kodetoko).replace(/[^a-zA-Z0-9-_]/g, '_');
-            downloadExcelFile(data, `Detail_${first.kodetoko}`, `Detail_RAB_${safeNoRab}.xlsx`, `Detail RAB ${first.kodetoko} berhasil diunduh!`);
+            const filename = buildDetailExportFilename(first, 'xlsx');
+            downloadExcelFile(data, `Detail_${first.kodetoko}`, filename, `Detail RAB ${first.kodetoko} berhasil diunduh!`);
         }
 
         function exportDetailRabToCSV() {
@@ -1314,8 +1669,8 @@ function deleteRowByCol(sheet, colIndex, val) {
                 return;
             }
             const first = data[0];
-            const safeNoRab = String(first.no_rab || first.kodetoko).replace(/[^a-zA-Z0-9-_]/g, '_');
-            downloadCsvFile(data, `Detail_RAB_${safeNoRab}.csv`, `File CSV Detail RAB ${first.kodetoko} berhasil diunduh!`);
+            const filename = buildDetailExportFilename(first, 'csv');
+            downloadCsvFile(data, filename, `File CSV Detail RAB ${first.kodetoko} berhasil diunduh!`);
         }
 
         function exportDetailRabToPDF() {
@@ -1339,9 +1694,9 @@ function deleteRowByCol(sheet, colIndex, val) {
             doc.setFillColor(30, 58, 138);
             doc.rect(14, 14, 182, 14, 'F');
             doc.setTextColor(255, 255, 255);
-            doc.setFontSize(13);
+            doc.setFontSize(12);
             doc.setFont('helvetica', 'bold');
-            doc.text('DETAIL USULAN RENCANA ANGGARAN BIAYA (RAB)', 105, 23, { align: 'center' });
+            doc.text('DETAIL USULAN RAB PERALATAN KOMPUTER TOKO', 105, 23, { align: 'center' });
 
             // Informasi Toko & Pengajuan
             doc.setTextColor(30, 41, 59);
@@ -1408,14 +1763,13 @@ function deleteRowByCol(sheet, colIndex, val) {
                 margin: { left: 14, right: 14 }
             });
 
-            // Footer Tanda Tangan & Waktu Cetak
             const finalY = doc.lastAutoTable.finalY + 14;
             doc.setFontSize(8.5);
             doc.setTextColor(100, 116, 139);
             doc.text(`Dicetak pada: ${new Date().toLocaleString('id-ID')}`, 14, finalY);
 
-            const safeNoRab = String(noRab).replace(/[^a-zA-Z0-9-_]/g, '_');
-            doc.save(`Detail_RAB_${safeNoRab}.pdf`);
+            const filename = buildDetailExportFilename(first, 'pdf');
+            doc.save(filename);
             showToast(`File PDF Detail RAB ${first.kodetoko} berhasil diunduh!`, 'success');
         }
 
@@ -1613,7 +1967,6 @@ function deleteRowByCol(sheet, colIndex, val) {
                 return;
             }
 
-            // Catat log reset tanpa menghapus data rekapRab yang sudah masuk
             state.resetLogs.push({
                 kodetoko,
                 reason,
@@ -1664,6 +2017,7 @@ function deleteRowByCol(sheet, colIndex, val) {
                     state.masterBarang = result.barang || [];
                     state.masterToko = result.toko || [];
                     state.rekapRab = result.rab || [];
+                    if (result.logs) state.resetLogs = result.logs;
                     saveLocalData();
                     refreshAllViews();
                     showToast('Berhasil sinkronisasi data dengan Google Spreadsheet!', 'success');
